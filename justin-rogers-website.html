@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Justin Rogers | Sales, Code & Connection</title>
+    <meta
+      name="description"
+      content="Justin Rogers brings together award-winning sales experience, MERN full-stack training, and people-first leadership in Dripping Springs, Texas."
+    />
+    <meta name="theme-color" content="#fafbfc" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2308338a%22%20%2F%3E%0A%20%20%3Ctext%0A%20%20%20%20x%3D%2232%22%0A%20%20%20%20y%3D%2243%22%0A%20%20%20%20text-anchor%3D%22middle%22%0A%20%20%20%20font-family%3D%22Arial%22%0A%20%20%20%20font-size%3D%2231%22%0A%20%20%20%20font-weight%3D%22bold%22%0A%20%20%20%20fill%3D%22%23ffec43%22%0A%20%20%3E%0A%20%20%20%20JR%0A%20%20%3C%2Ftext%3E%0A%3C%2Fsvg%3E" />
+    <style>
+      /* Justin Rogers — website styles
+       * Foundation and layout, followed by responsive rules, reusable bubbles,
+       * the current color theme, and section-specific styling.
+       * Rule order is intentional: later sections refine the shared styles.
+       */
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid #5e9efc;
+        outline-offset: 6px;
+      }
+      .wrap {
+        width: min(1160px, calc(100% - 96px));
+        margin: auto;
+      }
+      header {
+        min-height: 94px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 48px;
+        border-bottom: 1px solid var(--line);
+        gap: 24px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 25px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+      .brand span {
+        font-size: 15px;
+        letter-spacing: 0;
+        font-weight: 600;
+        border-left: 1px solid var(--line);
+        padding-left: 15px;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        font-size: 14px;
+      }
+      .nav-contact {
+        padding: 9px 17px;
+        border-radius: 5px;
+      }
+      .hero {
+        padding-top: 46px;
+        padding-bottom: 0;
+      }
+      .hero-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: center;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        color: var(--blue);
+        margin: 0 0 22px;
+      }
+      .location {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 0 0 22px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.75fr 1fr;
+        align-items: center;
+        padding: 25px 0 65px;
+      }
+      h1 {
+        font-size: clamp(44px, 5.4vw, 72px);
+        line-height: 1.07;
+        letter-spacing: -3px;
+        margin: 0 0 28px;
+        font-weight: 750;
+      }
+      h1 span,
+      h2 span {
+        color: var(--blue);
+      }
+      .intro {
+        font-size: 18px;
+        line-height: 1.8;
+        color: var(--muted);
+        max-width: 565px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 13px;
+        margin-top: 30px;
+      }
+      .button {
+        padding: 13px 21px;
+        display: inline-block;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .button:hover {
+        transform: translateY(-2px);
+      }
+      .primary {
+        background: var(--blue);
+        color: var(--navy);
+      }
+      .primary:hover {
+        background: #c3dbff;
+        color: var(--navy);
+      }
+      .secondary {
+        border: 1px solid #66778f;
+      }
+      .profile-note {
+        border-left: 1px solid var(--line);
+        padding-left: 38px;
+      }
+      .note-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin: 15px 0;
+      }
+      .note-copy {
+        font-size: 24px;
+        line-height: 1.4;
+        letter-spacing: -0.5px;
+        margin: 0 0 16px;
+      }
+      .profile-note > p:last-child {
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .proof {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+        padding: 28px 0 35px;
+      }
+      .proof > div {
+        padding-left: 35px;
+        border-left: 1px solid var(--line);
+      }
+      .proof > div:first-child {
+        border: 0;
+        padding-left: 0;
+      }
+      .proof strong {
+        letter-spacing: -1px;
+        line-height: 1.2;
+      }
+      .proof p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 9px 0 0;
+      }
+      .light-section {
+        padding: 90px 0;
+      }
+      .light-section .eyebrow,
+      .about-section .eyebrow {
+        color: #365d98;
+      }
+      .section-heading {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 70px;
+        align-items: end;
+        margin-bottom: 45px;
+      }
+      h2 {
+        font-size: clamp(34px, 3.5vw, 47px);
+        line-height: 1.15;
+        letter-spacing: -1.8px;
+        margin: 0;
+      }
+      .section-heading > p {
+        margin: 0;
+        color: #566378;
+      }
+      .job {
+        display: grid;
+        grid-template-columns: 1fr 1.65fr;
+        gap: 60px;
+        padding: 34px 0;
+        border-top: 1px solid #ccd3de;
+      }
+      .job:last-child {
+        padding-bottom: 0;
+      }
+      .job-meta > p {
+        font-size: 13px;
+        color: #566378;
+        margin: 0 0 7px;
+      }
+      .job h3 {
+        font-size: 27px;
+        letter-spacing: -0.7px;
+        margin: 0 0 2px;
+      }
+      .job-meta span {
+        font-size: 14px;
+        color: #566378;
+      }
+      .job h4 {
+        font-size: 19px;
+        line-height: 1.5;
+        margin: 0 0 9px;
+      }
+      .job-detail > p {
+        margin: 0;
+        color: #566378;
+      }
+      .job ul {
+        padding-left: 20px;
+        margin: 15px 0 0;
+      }
+      .job li {
+        margin: 5px 0;
+      }
+      .skills-section {
+        padding-top: 92px;
+        padding-bottom: 92px;
+      }
+      .skills-section .section-heading > p {
+        color: var(--muted);
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+      .skills-grid article {
+        border-top: 2px solid #4a5d77;
+        padding-top: 25px;
+      }
+      .skill-index {
+        font-family: monospace;
+        font-size: 14px;
+      }
+      .skills-grid h3 {
+        margin: 15px 0 14px;
+        letter-spacing: -0.5px;
+      }
+      .skills-grid p {
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .tags {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0;
+        margin-top: 25px;
+      }
+      .tags li {
+        font-size: 13px;
+        border: 1px solid var(--line);
+      }
+      .about-section {
+        padding: 84px 0;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+      }
+      .about-lead {
+        font-size: 22px;
+        line-height: 1.6;
+        margin-top: 28px;
+      }
+      .about-grid > div > p:not(.eyebrow):not(.about-lead) {
+        color: #4d5e77;
+      }
+      .education {
+        border-left: 1px solid #b7c5d9;
+        padding-left: 36px;
+      }
+      .education h3 {
+        font-size: 25px;
+        letter-spacing: -0.7px;
+        margin: 0 0 25px;
+      }
+      .education > div {
+        border-top: 1px solid #bfccdd;
+        padding: 19px 0;
+      }
+      .education span {
+        font-size: 12px;
+        color: #536781;
+      }
+      .education h4 {
+        font-size: 17px;
+        margin: 5px 0;
+      }
+      .education p {
+        font-size: 14px;
+        color: #536781;
+        margin: 0;
+      }
+      .contact {
+        padding-top: 92px;
+        padding-bottom: 95px;
+        max-width: 1160px;
+      }
+      .contact > p:not(.eyebrow) {
+        max-width: 550px;
+        color: var(--muted);
+        font-size: 18px;
+        margin: 25px 0;
+      }
+      .email {
+        font-size: clamp(17px, 2.5vw, 28px);
+        border-bottom: 1px solid #6884ab;
+        padding-bottom: 6px;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 22px;
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+        padding-bottom: 26px;
+      }
+      footer p,
+      footer > a:last-child {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .skip {
+        position: absolute;
+        left: 12px;
+        top: -100px;
+        background: white;
+        color: #101d32;
+        padding: 12px;
+        z-index: 20;
+      }
+      .skip:focus {
+        top: 12px;
+      }
+      @media (max-width: 900px) {
+        .wrap {
+          width: calc(100% - 48px);
+        }
+        header {
+          padding: 20px 24px;
+        }
+        .hero-grid {
+          gap: 30px;
+          grid-template-columns: 1.6fr 1fr;
+        }
+        h1 {
+          font-size: 52px;
+          letter-spacing: -2px;
+        }
+        .profile-note {
+          padding-left: 24px;
+        }
+        .note-copy {
+          font-size: 21px;
+        }
+        .section-heading {
+          gap: 40px;
+        }
+        .about-grid {
+          gap: 45px;
+        }
+        .skills-grid {
+          gap: 20px;
+        }
+        .skills-grid h3 {
+          font-size: 20px;
+        }
+        nav {
+          gap: 18px;
+        }
+      }
+      @media (max-width: 650px) {
+        header {
+          align-items: flex-start;
+          gap: 16px;
+          flex-direction: column;
+        }
+        nav {
+          width: 100%;
+          justify-content: space-between;
+          gap: 12px;
+          font-size: 13px;
+        }
+        .nav-contact {
+          padding: 5px 9px;
+        }
+        .hero {
+          padding-top: 30px;
+        }
+        .hero-top {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0;
+        }
+        .eyebrow {
+          font-size: 11px;
+        }
+        .location {
+          margin-bottom: 8px;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+          padding-top: 22px;
+          padding-bottom: 35px;
+        }
+        h1 {
+          font-size: clamp(39px, 9.7vw, 60px);
+          letter-spacing: -1.8px;
+        }
+        .intro {
+          font-size: 17px;
+        }
+        .profile-note {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .note-label {
+          margin-top: 0;
+        }
+        .note-copy {
+          font-size: 25px;
+        }
+        .profile-note > p:last-child {
+          max-width: 420px;
+        }
+        .proof {
+          padding: 27px 0;
+        }
+        .proof > div {
+          padding-left: 12px;
+        }
+        .proof p {
+          line-height: 1.5;
+        }
+        .section-heading,
+        .job,
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .light-section,
+        .about-section {
+          padding: 58px 0;
+        }
+        .skills-section {
+          padding-top: 58px;
+          padding-bottom: 58px;
+        }
+        .section-heading {
+          margin-bottom: 35px;
+        }
+        .job {
+          gap: 18px;
+          padding: 29px 0;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .skills-grid p {
+          max-width: 460px;
+        }
+        .education {
+          border-left: 0;
+          border-top: 1px solid #b7c5d9;
+          margin-top: 15px;
+        }
+        .contact {
+          padding-top: 58px;
+          padding-bottom: 60px;
+        }
+        footer {
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+        footer p {
+          margin: 0;
+        }
+        footer .brand {
+          width: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .button {
+          transition: none;
+        }
+        .button:hover {
+          transform: none;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+          color: black;
+        }
+        header,
+        footer,
+        .actions,
+        .contact,
+        .profile-note,
+        .skip {
+          display: none;
+        }
+        .wrap {
+          width: 100%;
+        }
+        .hero-grid {
+          display: block;
+        }
+        h1 {
+          font-size: 35px;
+        }
+        h1 span,
+        h2 span,
+        .eyebrow {
+          color: #264671;
+        }
+        .intro,
+        .proof p,
+        .skills-grid p,
+        .tags li {
+          color: #333;
+        }
+        .light-section,
+        .about-section {
+          background: white;
+        }
+        .light-section,
+        .skills-section,
+        .about-section {
+          padding: 25px 0;
+        }
+        .section-heading {
+          margin-bottom: 20px;
+        }
+        h2 {
+          font-size: 28px;
+        }
+        .job {
+          break-inside: avoid;
+        }
+        .tags li {
+          border-color: #bbb;
+        }
+      }
+      
+      .personal-name {
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        font-size: clamp(40px, 4.7vw, 62px);
+        line-height: 1.05;
+        letter-spacing: -2px;
+        padding: 15px 0 30px;
+      }
+      .personal-name span {
+        display: block;
+        font-family: Arial, Helvetica, sans-serif;
+        font-style: normal;
+        font-size: 11px;
+        line-height: 1.7;
+        letter-spacing: 1.6px;
+        margin-top: 20px;
+      }
+      @media (max-width: 650px) {
+        .personal-name {
+          font-size: 40px;
+          padding-top: 0;
+        }
+      }
+      /* A brief fade and lift as each content block enters the viewport. */
+      .enter-frame {
+        animation: enter-frame 0.5s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .enter-frame {
+          animation: none;
+        }
+      }
+      @media print {
+        .enter-frame {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+      }
+      
+      /* Friendly conversation bubbles and tactile accents. */
+      .text-bubble {
+        position: relative;
+        background: var(--bubble);
+        border: 1px solid var(--bubble-edge);
+        border-radius: 24px 24px 24px 7px;
+        padding: 20px 23px;
+        box-shadow: 0 5px 0 #07132435;
+        line-height: 1.75;
+        transition:
+          translate 0.25s ease,
+          box-shadow 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .text-bubble::before {
+        content: "";
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--blue);
+        left: 22px;
+        top: -4px;
+      }
+      .hero .intro {
+        font-size: 17px;
+      }
+      .hero-grid {
+        gap: 50px;
+      }
+      .hero-grid > * {
+        min-width: 0;
+      }
+      .profile-note {
+        border-radius: 38px 38px 9px 38px;
+        padding: 28px;
+        box-shadow: 9px 10px 0 #091528;
+      }
+      .personal-name {
+        padding-top: 0;
+      }
+      .profile-note .text-bubble {
+        font-size: 16px !important;
+        border-radius: 22px 8px 22px 22px;
+      }
+      .proof {
+        gap: 18px;
+        border: 0;
+      }
+      .proof > div,
+      .proof > div:first-child {
+        padding: 23px;
+        border: 1px solid #425672;
+        border-radius: 24px;
+        background: #1b2d46;
+        transition:
+          translate 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .proof > div:nth-child(2) {
+        color: #182238;
+        border-color: #f9c764;
+      }
+      .proof > div:nth-child(2) p {
+        color: #374359;
+      }
+      .proof strong {
+        font-size: 32px;
+      }
+      .light-section .text-bubble,
+      .about-section .text-bubble {
+        --bubble: #fff;
+        --bubble-edge: #d1ddee;
+        color: #354863 !important;
+        box-shadow: 0 5px 0 #c9d7e95c;
+      }
+      .light-section .text-bubble::before,
+      .about-section .text-bubble::before {
+        background: #497bbb;
+      }
+      .section-heading > .text-bubble {
+        margin: 0;
+        padding: 22px;
+        color: #dce8f8;
+      }
+      .job-detail > .text-bubble {
+        margin: 15px 0;
+      }
+      .job .achievement-bubble {
+        border: 1px solid #cbd9ee;
+        padding: 18px 22px 18px 39px;
+        margin-top: 20px;
+      }
+      .job .achievement-bubble li {
+        padding-left: 3px;
+      }
+      .job-meta {
+        padding-top: 10px;
+      }
+      .skills-grid article {
+        border: 1px solid #415776;
+        border-radius: 30px;
+        padding: 24px;
+        background: #162940;
+        box-shadow: 0 7px 0 #091528;
+      }
+      .skills-grid .coding {
+        border-color: #7396bf;
+      }
+      .skill-index {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        font-weight: 700;
+      }
+      .skills-grid .text-bubble {
+        padding: 17px;
+        font-size: 16px;
+      }
+      .tags {
+        gap: 9px;
+      }
+      .tags li {
+        border-radius: 999px;
+        padding: 6px 11px;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+      .skills-grid h3 {
+        font-size: 21px;
+      }
+      .about-grid {
+        gap: 65px;
+      }
+      .about-grid > div:first-child > .text-bubble:nth-of-type(even) {
+        border-radius: 24px 24px 7px 24px;
+        margin-left: 18px;
+      }
+      .about-lead.text-bubble {
+        font-size: 20px;
+      }
+      .education {
+        padding: 27px;
+        border-radius: 30px;
+        align-self: start;
+        box-shadow: 7px 8px 0 #cbd8e9;
+      }
+      .education .text-bubble {
+        font-size: 15px;
+        padding: 16px;
+        margin-top: 12px;
+      }
+      .button,
+      .nav-contact {
+        border-radius: 999px;
+      }
+      .button {
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+      .button:active {
+        transform: translateY(1px) scale(0.97);
+      }
+      nav > a:not(.nav-contact) {
+        position: relative;
+      }
+      nav > a:not(.nav-contact)::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 2px;
+        background: var(--pop);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.22s ease;
+      }
+      nav > a:hover::after,
+      nav > a:focus-visible::after {
+        transform: scaleX(1);
+      }
+      @keyframes enter-frame {
+        0% {
+          opacity: 0;
+          transform: translateY(22px) scale(0.97);
+        }
+        75% {
+          opacity: 1;
+          transform: translateY(-2px) scale(1.003);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .enter-frame {
+        animation-duration: 0.6s;
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.25, 1);
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .text-bubble:hover,
+        .proof > div:hover {
+          translate: 0 -3px;
+          box-shadow: 0 8px 0 #07132425;
+        }
+        .tags li:hover {
+          transform: rotate(-3deg) translateY(-3px);
+        }
+        .button:hover {
+          transform: translateY(-3px);
+        }
+      }
+      @media (max-width: 1000px) {
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+        .skills-grid article {
+          display: block;
+        }
+        .skills-grid .text-bubble {
+          max-width: none;
+        }
+        .hero-grid {
+          gap: 30px;
+        }
+        .profile-note {
+          padding: 22px;
+        }
+        .proof strong {
+          font-size: 28px;
+        }
+      }
+      @media (max-width: 650px) {
+        .profile-note {
+          padding: 25px;
+        }
+        .proof {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .proof > div,
+        .proof > div:first-child {
+          padding: 19px 22px;
+          display: flex;
+          align-items: center;
+          gap: 20px;
+        }
+        .proof strong {
+          min-width: 105px;
+          font-size: 28px;
+        }
+        .proof p {
+          font-size: 14px;
+          margin: 0;
+        }
+        .text-bubble {
+          padding: 18px 20px;
+        }
+        .about-grid {
+          gap: 28px;
+        }
+        .education {
+          padding: 22px;
+        }
+        .about-grid > div:first-child > .text-bubble:nth-of-type(even) {
+          margin-left: 10px;
+        }
+        .hero-grid {
+          gap: 32px;
+        }
+        .skills-grid h3 {
+          font-size: 23px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hello-wave,
+        .enter-frame {
+          animation: none;
+        }
+        .text-bubble,
+        .proof > div,
+        .button,
+        .tags li,
+        nav > a::after {
+          transition: none;
+        }
+        .button:active,
+        .button:hover {
+          transform: none;
+        }
+      }
+      @media print {
+        .text-bubble,
+        .profile-note,
+        .skills-grid article,
+        .proof > div,
+        .job .achievement-bubble,
+        .education {
+          background: white !important;
+          color: black !important;
+          box-shadow: none !important;
+          border: 1px solid #ccc;
+        }
+        .text-bubble {
+          break-inside: avoid;
+        }
+        .enter-frame,
+        .hello-wave {
+          animation: none;
+        }
+        .proof > div:nth-child(2) p {
+          color: black;
+        }
+      }
+      
+      /* Soft neutrals, diluted blue surfaces, and warm accents. */
+      :root {
+        color-scheme: light;
+        --navy: #203653;
+        --ink: #203653;
+        --blue: #f2ab35;
+        --muted: #526278;
+        --line: #d4dce5;
+        --bubble: #fff;
+        --bubble-edge: #d4dce5;
+        --pop: #f8d85b;
+        --orange: #eea336;
+        --card-shadow: 0 5px 0 #20365310;
+      }
+      body {
+        background: #fafbfc;
+        color: var(--ink);
+      }
+      header {
+        background: #fff;
+        border-bottom-color: var(--line);
+      }
+      a:hover {
+        color: #875016;
+      }
+      a:focus-visible {
+        outline-color: #b66c10;
+      }
+      h1 span {
+        text-decoration-color: var(--pop);
+        text-decoration-thickness: 7px;
+        text-underline-offset: 9px;
+      }
+      h2 span {
+        color: var(--ink);
+      }
+      .eyebrow,
+      .light-section .eyebrow,
+      .about-section .eyebrow {
+        color: #526278;
+        border-left: 3px solid var(--orange);
+        padding-left: 12px;
+      }
+      .intro-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #526278;
+        margin: 0 0 22px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .intro-label span {
+        color: #a9630c;
+        font-size: 23px;
+        font-weight: 400;
+      }
+      .light-section {
+        background: #edf2f7;
+        color: var(--ink);
+      }
+      .about-section {
+        background: #f1f4f8;
+        color: var(--ink);
+      }
+      .profile-note {
+        background: #203653;
+        color: #fff;
+        border: 1px solid #203653;
+      }
+      .personal-name {
+        color: #fff;
+      }
+      .personal-name span {
+        color: #e1e7ef;
+      }
+      .note-label {
+        color: var(--pop);
+      }
+      .text-bubble,
+      .light-section .text-bubble,
+      .about-section .text-bubble,
+      .about-grid > div:first-child > .text-bubble:nth-of-type(even),
+      .job .achievement-bubble {
+        --bubble: #fff;
+        --bubble-edge: #d4dce5;
+        background: var(--bubble);
+        color: #34465b !important;
+        border: 1px solid var(--bubble-edge);
+        box-shadow: var(--card-shadow);
+      }
+      .hero .intro {
+        background: #edf2f7;
+        color: #34465b;
+      }
+      .about-grid > div:first-child > .text-bubble:nth-of-type(even) {
+        background: #e7eef6;
+      }
+      .profile-note .text-bubble {
+        background: #304966;
+        color: #f2f5fa !important;
+        border-color: #64758b;
+      }
+      .profile-note > p:last-child {
+        color: #f2f5fa;
+      }
+      .text-bubble::before,
+      .light-section .text-bubble::before,
+      .about-section .text-bubble::before,
+      .job .achievement-bubble::before {
+        content: "";
+        position: absolute;
+        left: 22px;
+        top: -4px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--orange);
+      }
+      .job .achievement-bubble {
+        position: relative;
+        border-radius: 24px 24px 24px 7px;
+      }
+      .job .achievement-bubble li::marker {
+        color: #a76313;
+      }
+      .job,
+      .education > div {
+        border-color: #d4dce5;
+      }
+      .job-meta > p,
+      .job-meta span,
+      .education span,
+      .education p,
+      .proof p,
+      .proof > div:nth-child(2) p,
+      .section-heading > p,
+      .skills-grid p,
+      .location,
+      footer p,
+      footer > a:last-child {
+        color: #526278;
+      }
+      .proof > div,
+      .proof > div:first-child,
+      .proof > div:nth-child(2) {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid #d4dce5;
+        border-top: 3px solid var(--orange);
+      }
+      .proof > div:nth-child(2) {
+        background: #fff9e6;
+        border-top-color: var(--pop);
+      }
+      .proof > div:nth-child(3) {
+        background: #edf2f7;
+        border-top-color: var(--orange);
+      }
+      .skills-grid article,
+      .skills-grid .coding {
+        background: #edf2f7;
+        border-color: #d4dce5;
+        color: var(--ink);
+      }
+      .skill-index {
+        background: #fff3dd;
+        color: #714812;
+        border: 1px solid var(--orange);
+      }
+      .tags li {
+        background: #fff;
+        border-color: #d4dce5;
+        color: #34465b;
+      }
+      .education {
+        background: #fff;
+        border: 1px solid #d4dce5;
+        color: var(--ink);
+      }
+      .education .text-bubble {
+        background: #edf2f7;
+      }
+      .button.primary {
+        background: var(--orange);
+        color: #203653;
+        border: 2px solid var(--orange);
+      }
+      .button.primary:hover {
+        background: #f6bd66;
+        color: #203653;
+        border-color: #f6bd66;
+      }
+      .button.secondary,
+      .nav-contact {
+        background: #fff8dc;
+        color: #203653;
+        border: 2px solid var(--pop);
+      }
+      .button.secondary:hover,
+      .nav-contact:hover {
+        background: #f9e7a0;
+        color: #203653;
+      }
+      .email {
+        border-color: var(--orange);
+      }
+      .contact {
+        margin-top: 20px;
+        margin-bottom: 55px;
+        padding: 55px;
+        border-radius: 34px;
+        background: #203653;
+        color: #fff;
+      }
+      .contact .eyebrow {
+        color: #e5ebf3;
+      }
+      .contact h2 span {
+        color: var(--pop);
+      }
+      .contact > .text-bubble {
+        background: #304966;
+        color: #f2f5fa !important;
+        border-color: #64758b;
+      }
+      .contact .email:hover {
+        color: var(--pop);
+      }
+      :is(
+        .text-bubble,
+        .achievement-bubble,
+        .profile-note,
+        .proof > div,
+        .skills-grid > article,
+        .education
+      ) {
+        box-shadow: var(--card-shadow);
+        transition:
+          translate 0.25s ease,
+          box-shadow 0.25s ease,
+          border-color 0.25s ease;
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        :is(
+          .text-bubble,
+          .achievement-bubble,
+          .profile-note,
+          .proof > div,
+          .skills-grid > article,
+          .education
+        ):hover {
+          translate: 0 -3px;
+          box-shadow: 0 8px 0 #20365318;
+          border-color: var(--orange);
+        }
+        :is(.profile-note, .skills-grid > article, .education):has(
+          .text-bubble:hover
+        ) {
+          translate: 0 0;
+          box-shadow: var(--card-shadow);
+        }
+        .tags li:hover {
+          background: #fff2d3;
+          color: #203653;
+          border-color: var(--orange);
+        }
+        .button:hover {
+          box-shadow: 0 5px 0 #20365320;
+        }
+      }
+      @media (max-width: 650px) {
+        .contact {
+          padding: 30px 24px;
+          margin-bottom: 35px;
+          border-radius: 26px;
+        }
+        h1 span {
+          text-decoration-thickness: 5px;
+          text-underline-offset: 7px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :is(
+          .text-bubble,
+          .achievement-bubble,
+          .profile-note,
+          .proof > div,
+          .skills-grid > article,
+          .education
+        ) {
+          transition: none;
+          translate: none;
+        }
+      }
+      @media print {
+        body,
+        .light-section,
+        .about-section {
+          background: white;
+          color: black;
+        }
+        h1 span,
+        h2 span,
+        .eyebrow,
+        .job-meta > p,
+        .job-meta span,
+        .education p,
+        .education span,
+        .proof p,
+        .proof > div:nth-child(2) p,
+        .intro-label {
+          color: black !important;
+        }
+        .text-bubble,
+        .light-section .text-bubble,
+        .about-section .text-bubble,
+        .about-grid > div:first-child > .text-bubble:nth-of-type(even),
+        .job .achievement-bubble,
+        .skills-grid article,
+        .education,
+        .proof > div {
+          background: white !important;
+          color: black !important;
+          box-shadow: none !important;
+        }
+      }
+      h1 span {
+        color: #5180aa;
+        text-decoration: none;
+      }
+      .button.secondary {
+        background: var(--orange);
+        color: #203653;
+        border: 2px solid var(--orange);
+      }
+      .button.secondary:hover {
+        background: #f6bd66;
+        color: #203653;
+        border-color: #f6bd66;
+      }
+      .nav-contact {
+        background: #203653;
+        color: #fff;
+        border: 2px solid #203653;
+      }
+      .nav-contact:hover {
+        background: #304966;
+        color: #fff;
+        border-color: #304966;
+      }
+      .proof > div:first-child {
+        background: #edf2f7;
+        border-top-color: var(--orange);
+      }
+      .job .achievement-bubble {
+        background: #fff;
+      }
+      .coding .skill-index {
+        background: #fff3dd;
+        border-color: var(--orange);
+      }
+      @media print {
+        h1 span {
+          color: black;
+        }
+      }
+      .skills-section {
+        margin-top: 55px;
+        margin-bottom: 55px;
+        padding: 55px;
+        background: #203653;
+        color: #fff;
+        border-radius: 34px;
+      }
+      .skills-section .eyebrow {
+        color: #e5ebf3;
+      }
+      .skills-section h2 span {
+        color: var(--pop);
+      }
+      .skills-section .section-heading > .text-bubble {
+        background: #304966;
+        color: #f2f5fa !important;
+        border-color: #64758b;
+      }
+      .skills-section .section-heading {
+        gap: 35px;
+      }
+      @media (max-width: 650px) {
+        .skills-section {
+          padding: 30px 24px;
+          margin-top: 35px;
+          margin-bottom: 35px;
+          border-radius: 26px;
+        }
+        .skills-section .section-heading {
+          gap: 24px;
+        }
+      }
+      @media print {
+        .skills-section {
+          background: white;
+          color: black;
+          padding: 25px 0;
+          margin: 0;
+        }
+        .skills-section .eyebrow,
+        .skills-section h2 span {
+          color: black;
+        }
+        .skills-section .section-heading > .text-bubble {
+          background: white;
+          color: black !important;
+        }
+      }
+      .hero .button.primary,
+      .hero .button.secondary {
+        background: #203653;
+        color: #fff;
+        border: 2px solid #304966;
+      }
+      .hero .button.primary:hover,
+      .hero .button.secondary:hover {
+        background: #304966;
+        color: #fff;
+        border-color: #304966;
+      }
+    </style>
+    
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="#home" aria-label="Justin Rogers home">JR<span>Justin Rogers</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a
+        ><a class="nav-contact" href="mailto:justinrogers.dev@gmail.com">Let’s connect</a>
+      </nav>
+    </header>
+    <main id="main">
+      <!-- Introduction and achievements -->
+      <section class="hero wrap" id="home">
+        <div class="hero-top">
+          <p class="eyebrow">SALES / DEVELOPMENT / PEOPLE</p>
+          <p class="location">Dripping Springs, Texas</p>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <p class="intro-label">
+              Justin Rogers <span aria-hidden="true">/</span> Sales &amp; development
+            </p>
+            <h1>Good with people.<br />Driven by results.<br /><span>Built to build.</span></h1>
+            <p class="text-bubble intro">
+              I’m Justin—a sales professional and full-stack development graduate who enjoys
+              connecting with people, understanding what they need, and finding a way forward.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="#experience">Explore my experience</a
+              ><a
+                class="button secondary"
+                href="https://docs.google.com/document/d/1EtGebpKmJsTMAY_xroEC301wYP1_Sb15/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View resume</a
+              >
+            </div>
+          </div>
+          <aside class="profile-note">
+            <div class="personal-name">
+              Justin<br />Rogers<span>SALES &amp; FULL-STACK DEVELOPMENT</span>
+            </div>
+            <p class="note-label">THE COMMON THREAD</p>
+            <p class="note-copy">A people-first approach.<br />A technical mindset.</p>
+            <p class="text-bubble">
+              From customer conversations to learning full-stack development, I bring curiosity,
+              consistency, and a willingness to keep improving.
+            </p>
+          </aside>
+        </div>
+        <div class="proof">
+          <div>
+            <strong>~500</strong>
+            <p>New customers at Spectrum</p>
+          </div>
+          <div>
+            <strong>Top 100</strong>
+            <p>At Luna Wireless · 5,000+ employees</p>
+          </div>
+          <div>
+            <strong>MERN</strong>
+            <p>Full-stack development training</p>
+          </div>
+        </div>
+      </section>
+      <!-- Professional experience -->
+      <section class="light-section" id="experience">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / EXPERIENCE</p>
+              <h2>Relationships that<br />lead to results.</h2>
+            </div>
+            <p class="text-bubble">
+              Customer-facing experience across telecom sales and restaurant leadership, with a
+              consistent focus on service, accountability, and growth.
+            </p>
+          </div>
+          <div class="career">
+            <article class="job">
+              <div class="job-meta">
+                <p>Aug 2025 — Present</p>
+                <h3>T-Mobile / Luna Wireless</h3>
+                <span>Sales Representative · T-Mobile Authorized Retailer</span>
+              </div>
+              <div class="job-detail">
+                <h4>Helping customers make sense of their technology.</h4>
+                <p class="text-bubble">
+                  Sales, account management, troubleshooting, and guidance on mobile and internet
+                  services.
+                </p>
+                <ul class="achievement-bubble">
+                  <li>Top Seller recognition in January 2026.</li>
+                  <li>
+                    Ranked in the Top 100 at Luna Wireless, a company with 5,000+ employees, in four
+                    of six months.
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="job">
+              <div class="job-meta">
+                <p>Jul 2023 — Aug 2025</p>
+                <h3>Spectrum</h3>
+                <span>Sales Associate</span>
+              </div>
+              <div class="job-detail">
+                <h4>Building a customer base, one conversation at a time.</h4>
+                <p class="text-bubble">
+                  Door-to-door sales, account management, marketing, and customer retention across
+                  internet, mobile, and TV services.
+                </p>
+                <ul class="achievement-bubble">
+                  <li>Acquired approximately 500 new customers.</li>
+                  <li>Earned “Mobile King” three times for the most mobile sales.</li>
+                  <li>Recognized as Rookie of the Month.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="job">
+              <div class="job-meta">
+                <p>Aug 2019 — Jun 2023</p>
+                <h3>Chick-fil-A</h3>
+                <span>Support Specialist / Shift Lead</span>
+              </div>
+              <div class="job-detail">
+                <h4>Keeping the team moving and the service consistent.</h4>
+                <p class="text-bubble">
+                  Managed labor, trained team members, and supported front- and back-of-house
+                  operations, inventory, and food safety.
+                </p>
+                <ul class="achievement-bubble">
+                  <li>Named Employee of the Month four times.</li>
+                  <li>Trained team members who advanced within the company.</li>
+                  <li>Contributed during the franchise’s highest-sales year.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Skills -->
+      <section class="wrap skills-section" id="skills">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / SKILLS</p>
+            <h2>A people person.<br /><span>Who also writes code.</span></h2>
+          </div>
+          <p class="text-bubble">
+            I bring the communication habits built in sales to my growing development practice: ask
+            thoughtful questions, understand the problem, and stay focused on the outcome.
+          </p>
+        </div>
+        <div class="skills-grid">
+          <article>
+            <span class="skill-index">1</span>
+            <h3>Sales & relationships</h3>
+            <p class="text-bubble">
+              Comfortable starting conversations, explaining services, and supporting customers
+              beyond the sale.
+            </p>
+            <ul class="tags">
+              <li>Inside & door-to-door sales</li>
+              <li>Account management</li>
+              <li>Customer retention</li>
+              <li>Marketing</li>
+            </ul>
+          </article>
+          <article class="coding">
+            <span class="skill-index">2</span>
+            <h3>Code & technology</h3>
+            <p class="text-bubble">
+              Full-stack development training with a foundation in the MERN stack and an ongoing
+              interest in large language models.
+            </p>
+            <ul class="tags">
+              <li>MongoDB</li>
+              <li>Express</li>
+              <li>React</li>
+              <li>Node.js</li>
+              <li>Exploring LLMs</li>
+            </ul>
+          </article>
+          <article>
+            <span class="skill-index">3</span>
+            <h3>Leadership & creativity</h3>
+            <p class="text-bubble">
+              Experience developing teammates, managing daily operations, and working with creative
+              tools.
+            </p>
+            <ul class="tags">
+              <li>Team training</li>
+              <li>Shift leadership</li>
+              <li>Photoshop</li>
+              <li>After Effects</li>
+              <li>Photo & video editing</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <!-- About Justin and education -->
+      <section class="about-section" id="about">
+        <div class="wrap about-grid">
+          <div>
+            <p class="eyebrow">03 / A LITTLE MORE ME</p>
+            <h2>Easy to talk to.<br />Ready to dig in.</h2>
+            <p class="text-bubble about-lead">
+              I like work that gives me the chance to connect, solve problems, and learn something
+              new.
+            </p>
+            <p class="text-bubble">
+              Adaptability is one of my biggest strengths, especially when it comes to connecting
+              with people. Whether the conversation turns to sports, video games, TV shows, or cars,
+              I enjoy finding common ground and making people feel comfortable. Being able to
+              connect with different personalities has been especially valuable in sales.
+            </p>
+            <p class="text-bubble">
+              Sales taught me how much organization matters: keeping track of customers, managing
+              follow-ups, and staying on top of scheduling. It also taught me to listen closely and
+              show up consistently.
+            </p>
+            <p class="text-bubble">
+              Leading shifts strengthened my ability to support a team and keep daily operations
+              running smoothly.
+            </p>
+            <p class="text-bubble">
+              Learning full-stack development has given me another way to approach a challenge—with
+              curiosity and the patience to work through it.
+            </p>
+            <p class="text-bubble">
+              I’m excited to bring those experiences together in my next opportunity, while
+              continuing to grow both my technical skills and my ability to support the people
+              around me.
+            </p>
+          </div>
+          <div class="education">
+            <p class="eyebrow">A FOUNDATION FOR WHAT’S NEXT</p>
+            <h3>Education & learning</h3>
+            <div>
+              <span>2025 — 2026</span>
+              <h4>University of Texas</h4>
+              <p class="text-bubble">
+                Full-stack engineering, MERN stack, communication, and time management.
+              </p>
+            </div>
+            <div>
+              <span>2020 — 2022</span>
+              <h4>Austin Community College</h4>
+              <p class="text-bubble">Studies in business and marketing.</p>
+            </div>
+            <div>
+              <span>2015 — 2019</span>
+              <h4>Dripping Springs High School</h4>
+              <p class="text-bubble">Four years of A/V technology, plus football and theater.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Contact -->
+      <section class="wrap contact" id="contact">
+        <p class="eyebrow">LET’S START A CONVERSATION</p>
+        <h2>People. Possibilities.<br /><span>What’s next?</span></h2>
+        <p class="text-bubble">
+          Exploring an opportunity in sales, development, or a role that brings both together? I’d
+          love to connect.
+        </p>
+        <a class="email" href="mailto:justinrogers.dev@gmail.com">justinrogers.dev@gmail.com</a>
+        <div class="actions">
+          <a class="button primary" href="mailto:justinrogers.dev@gmail.com">Say hello</a
+          ><a
+            class="button secondary"
+            href="https://docs.google.com/document/d/1EtGebpKmJsTMAY_xroEC301wYP1_Sb15/edit"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View resume</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#home">JR<span>Justin Rogers</span></a>
+      <a href="#home">Back to top</a>
+    </footer>
+    <script>
+      // Reveal content once as it enters the viewport.
+      // Visitors who prefer reduced motion see the content without animation.
+      
+      (() => {
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        if (motion.matches || !("IntersectionObserver" in window)) return;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("enter-frame");
+              entry.target.addEventListener(
+                "animationend",
+                () => entry.target.classList.remove("enter-frame"),
+                { once: true },
+              );
+              observer.unobserve(entry.target);
+            }
+          },
+          { threshold: 0, rootMargin: "0px 0px 24px 0px" },
+        );
+        document
+          .querySelectorAll(
+            ".hero-grid > div > h1, .personal-name, .proof > div, .section-heading > div, .job-meta, .job-detail > h4, .text-bubble, .achievement-bubble, .skills-grid > article > h3, .about-grid > div > h2, .education > div, .contact > h2",
+          )
+          .forEach((element) => observer.observe(element));
+        motion.addEventListener("change", (event) => {
+          if (!event.matches) return;
+          observer.disconnect();
+          document
+            .querySelectorAll(".enter-frame")
+            .forEach((element) => element.classList.remove("enter-frame"));
+        });
+      })();
+    </script>
+  </body>
+</html>
